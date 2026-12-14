@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="soundwave" x1="18" y1="20" x2="136" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1ED760"/>
+      <stop offset="1" stop-color="#1DB954"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="136" height="136" rx="42" fill="#151B18"/>
+  <g transform="translate(15 0)">
+    <path d="M25 76V60C25 54.477 29.477 50 35 50C40.523 50 45 54.477 45 60V88" stroke="url(#soundwave)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M45 88V48C45 42.477 49.477 38 55 38C60.523 38 65 42.477 65 48V88" stroke="url(#soundwave)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M65 88V60C65 54.477 69.477 50 75 50C80.523 50 85 54.477 85 60V88" stroke="url(#soundwave)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M85 88V70C85 64.477 89.477 60 95 60C100.523 60 105 64.477 105 70V88" stroke="url(#soundwave)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M26 111H104" stroke="#F5F8F5" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>
