@@ -20,6 +20,17 @@ cloudinary.v2.config({
 app.use(express.json())
 app.use(cookieParser()) 
 
+// Wait for MongoDB before any API middleware or controller uses a model.
+app.use("/api", async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.error("MongoDB connection failed:", error.message);
+        res.status(503).json({ message: "Database connection unavailable" });
+    }
+});
+
 //Routes-
 app.use("/api/auth", authRoutes)
 app.use("/api/song", songRoutes)
@@ -27,5 +38,4 @@ app.use("/api", searchRoutes)
 
 app.listen(5000, () => {
     console.log(`Server is runnig on http://localhost:5000`)
-    connectDB();
 })

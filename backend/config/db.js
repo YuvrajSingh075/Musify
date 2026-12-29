@@ -1,15 +1,29 @@
 import mongoose from "mongoose";
 
-async function connectDB(){
-    try {
-       await mongoose.connect(process.env.MONGO_URI, {
-        dbName: "Musify",
-       })
-       console.log("DB is connected Sucessfully")
-    } catch (error) {
-       console.log("Error connection to DB", error);
-        process.exit(1); 
+let connectionPromise;
+
+async function connectDB() {
+    if (mongoose.connection.readyState === 1) {
+        return mongoose.connection;
     }
+
+    if (!process.env.MONGO_URI) {
+        throw new Error("MONGO_URI environment variable is missing");
+    }
+
+    if (!connectionPromise) {
+        connectionPromise = mongoose.connect(process.env.MONGO_URI, {
+            dbName: "Musify",
+        }).then(() => {
+            console.log("MongoDB connected");
+            return mongoose.connection;
+        }).catch((error) => {
+            connectionPromise = undefined;
+            throw error;
+        });
+    }
+
+    return connectionPromise;
 }
 
 export default connectDB;
