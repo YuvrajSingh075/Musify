@@ -6,7 +6,7 @@ import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/auth.routes.js";
 import songRoutes from "./routes/song.routes.js"
-
+import searchRoutes from "./routes/search.route.js"
 
 const app = express();
 
@@ -23,6 +23,7 @@ app.use(cookieParser())
 //Routes-
 app.use("/api/auth", authRoutes)
 app.use("/api/song", songRoutes)
+app.use("/api", searchRoutes)
 
 app.listen(5000, () => {
     console.log(`Server is runnig on http://localhost:5000`)

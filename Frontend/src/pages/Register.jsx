@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom"
 import { UserData } from "../context/User";
 import logo from "../assets/musify-logo.svg"
 import { FaArrowRight } from "react-icons/fa";
+import { FiEye, FiEyeOff } from "react-icons/fi"
 
 
 const Register = () => {
@@ -10,6 +11,8 @@ const Register = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("")
     const [role, setRole] = useState("user")
+    const [showPassword, setShowPassword] = useState(false);
+
 
     const { registerUser, btnLoading } = UserData()
     const navigate = useNavigate();
@@ -55,24 +58,34 @@ const Register = () => {
                             />
                         </div>
 
-                        <div className="mb-4">
+                        <div className="mb-4 relative">
                             <label className="block text-sm font-medium mb-1">
                                 Password
                             </label>
-                            <input type="password"
+                            <input type={showPassword ? "text" : "password"}
                                 placeholder="Password"
                                 className="auth-input"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
                             />
+                            <button type="button"
+                                onClick={() => setShowPassword(pre => !pre)}
+                                className="absolute right-3 top-1/2 translate-y-1"
+                            >
+                                {showPassword ? (
+                                    <FiEyeOff />
+                                ) : (
+                                    <FiEye />
+                                )}
+                            </button>
                         </div>
 
                         <div className="mb-4">
                             <label className="block text-sm font-medium mb-1">
                                 Role
                             </label>
-                            <select 
+                            <select
                                 className="auth-input"
                                 value={role}
                                 onChange={(e) => setRole(e.target.value)}

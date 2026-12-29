@@ -9,6 +9,10 @@ const albumSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    category: {
+        type: String,
+        enum: ["Hindi", "Punjabi", "Trending"],
+    },
     thumbnail: {
         id: String,
         url: String

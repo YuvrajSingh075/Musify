@@ -34,7 +34,7 @@ const profile = () => {
 
                     <Link to=""
                         className="inline-block rounded-full bg-[#1ED760] px-5 py-3 font-semibold text-black hover:bg-[#1DB954] ">
-                        Edit Profile →
+                        Profile →
                     </Link>
                 </section>
 

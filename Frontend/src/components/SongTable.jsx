@@ -1,12 +1,11 @@
-import { FaBookmark, FaPlay, FaRegBookmark } from "react-icons/fa";
+import { FaBookmark, FaMusic, FaPlay, FaRegBookmark } from "react-icons/fa";
 import { SongData } from "../context/Song";
 import { UserData } from "../context/User";
-import { useEffect } from "react";
 
 
 const SongTable = ({albumSongs}) => {
     const { songs:allSongs, isPlaying, setIsPlaying, selectedSong, setSelectedSong, } = SongData() //songs:allSongs
-    const { addToPlayList } = UserData()
+    const { addToPlayList, user } = UserData()
 
     // Album page prop bheje toh us list ko lo,
     // warna context ke saare songs use karo
@@ -47,11 +46,17 @@ const SongTable = ({albumSongs}) => {
 
                                     <td className="px-3 py-3">
                                         <div className="flex items-center gap-3">
-                                            <img
-                                                src={song.thumbnail?.url}
-                                                alt=""
-                                                className="h-12 w-12 rounded object-cover"
-                                            />
+                                            {song.thumbnail?.url ? (
+                                                <img
+                                                    src={song.thumbnail.url}
+                                                    alt=""
+                                                    className="h-12 w-12 rounded object-cover"
+                                                />
+                                            ) : (
+                                                <div className="grid h-12 w-12 place-items-center rounded bg-[#18231b] text-[#1ED760]">
+                                                    <FaMusic />
+                                                </div>
+                                            )}
                                             <span className="font-medium text-white">{song.title}</span>
                                         </div>
                                     </td>
@@ -66,8 +71,8 @@ const SongTable = ({albumSongs}) => {
                                         <div>
                                             <button onClick={() => addToPlayList(song?._id)}
                                                 className="p-2 text-[#1ED760]"
-                                                aria-label="Remove song from playlist"
-                                            >{isPlaying ? <FaBookmark /> : <FaRegBookmark />}</button>
+                                                aria-label="Save song to playlist"
+                                            >{user.playlist?.includes(song._id) ? <FaBookmark /> : <FaRegBookmark />}</button>
 
                                             <button onClick={() =>  songPlayHandler(song?._id) }
                                                 aria-label={`Play ${song.title}`}

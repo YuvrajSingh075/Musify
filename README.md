@@ -72,6 +72,7 @@ From the project root:
 | --- | --- |
 | `npm run dev` | Start the backend with nodemon |
 | `npm start` | Start the backend with Node.js |
+| `npm run seed` | Populate Hindi, Punjabi and trending albums/songs |
 
 From `Frontend/`:
 
@@ -106,3 +107,9 @@ Musify/
 - `/api/song` — songs, albums, and artist upload operations
 
 Most song routes and the user profile route require a valid login cookie. Creating and uploading music requires an artist account.
+
+## Seeded catalog
+
+`npm run seed` runs `backend/scripts/seedCatalog.js`. It creates six Spotify-style playlists — **Top 50 – India**, **Punjabi Wave**, **Bollywood Romance**, **Desi Party Anthems**, **Indie & Acoustic India**, and **Trending Now 2026** — with 60 Hindi, Punjabi and trending tracks (20 per category). Playlist cover art is generated as SVG and uploaded to Cloudinary; track titles, artists, artwork and 30-second official playback previews come from the iTunes Search API (no copyrighted full-length audio is re-hosted). The script is idempotent, so it can be run again without creating duplicates.
+
+The Home page groups tracks into **Trending now**, **Hindi hits**, and **Punjabi beats**, with category chips to filter albums and songs.

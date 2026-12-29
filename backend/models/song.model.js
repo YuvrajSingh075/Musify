@@ -26,6 +26,10 @@ const songSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    category: {
+        type: String,
+        enum: ["Hindi", "Punjabi", "Trending"],
+    },
 },{
     timestamps: true
 })

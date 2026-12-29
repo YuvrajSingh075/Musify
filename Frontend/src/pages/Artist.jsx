@@ -11,13 +11,13 @@ const Artist = () => {
   const { user } = UserData();
   const { albums, songs, addAlbum, loading, addSong, addThumnail, deleteSong } = SongData();
 
-  if (user && user.role !== "artist") return <Navigate to="/" replace />
-
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
   const [singer, setSinger] = useState("")
   const [album, setAlbum] = useState("")
   const [file, setFile] = useState(null)
+
+  if (user && user.role !== "artist") return <Navigate to="/" replace />
 
   const fileChangeHandler = (e) => {
     const file = e.target.files[0]

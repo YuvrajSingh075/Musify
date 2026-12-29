@@ -39,9 +39,16 @@ export const userRegister = TryCatch(async (req, res) => {
     const mailOption = {
         from: process.env.Email,
         to: user.email,
-        subject: "Welcome Email",
-        text: `Welcome to Musify, ${user.name}. We're excited to have you join our music community. Your account has been successfully created.`
-    }
+        subject: "Welcome to Musify!",
+        text: `Hi ${user.name},
+
+        Welcome to Musify! Your account is ready, and we're glad you're here.
+
+        Discover music, explore albums, and build a playlist that's yours. We hope Musify makes every listening session a little better.
+
+        Enjoy the music!
+        The Musify Team`,
+    };
 
     transporter.sendMail(mailOption)
         .catch((error) => {

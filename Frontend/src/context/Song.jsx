@@ -1,5 +1,5 @@
 import axios from "axios";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { UserData } from "./User";
 
@@ -15,6 +15,12 @@ export const SongProvider = ({ children }) => {
 
     const [album, setAlbum] = useState(null)
     const [albumSongs, setAlbumSongs] = useState([])
+
+    const [searchResults, setSearchResults] = useState({
+        songs: [],
+        albums: [],
+    });
+    const searchRequest = useRef(0);
 
     const { isAuth } = UserData()
 
@@ -115,6 +121,35 @@ export const SongProvider = ({ children }) => {
         }
     }
 
+    const searchCatelog = useCallback(async (query) => {
+        const q = query.trim();
+        const requestId = ++searchRequest.current;
+
+        if (!q) {
+            setSearchResults({ songs: [], albums: [] });
+            return;
+        }
+
+        setSearchResults({ songs: [], albums: [] });
+
+        try {
+            const { data } = await axios.get("/api/search", {
+                params: { q },
+            });
+
+            if (requestId === searchRequest.current) {
+                setSearchResults({
+                    songs: data.songs,
+                    albums: data.albums,
+                });
+            }
+        } catch (error) {
+            if (requestId === searchRequest.current) {
+                console.error("Search failed:", error.response?.data || error.message);
+            }
+        }
+    }, []);
+
     const fetchSingleAlbum = useCallback(async (albumId) => {
         try {
             const { data } = await axios.get(`/api/song/album/${albumId}`)
@@ -125,6 +160,7 @@ export const SongProvider = ({ children }) => {
             console.log(error)
         }
     }, [])
+
 
     useEffect(() => {
         if (!isAuth) {
@@ -157,7 +193,8 @@ export const SongProvider = ({ children }) => {
         fetchSingleAlbum,
         albumSongs,
         album,
-
+        searchCatelog,
+        searchResults,
     }}>{children}</SongContext.Provider>
 }
 
