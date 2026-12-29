@@ -5,7 +5,8 @@
       "root": "Frontend/"
     },
     "backend": {
-      "root": "backend/"
+      "root": "backend/",
+      "entrypoint": "server.js"
     }
   },
   "rewrites": [
