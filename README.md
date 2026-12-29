@@ -108,8 +108,20 @@ Musify/
 
 Most song routes and the user profile route require a valid login cookie. Creating and uploading music requires an artist account.
 
+## Deploy the full app on Vercel
+
+The root `vercel.json` configures the Vite frontend and Express backend as two Vercel Services in one project. Requests under `/api/` go to Express; other requests go to the frontend. Vercel Services are currently in beta.
+
+1. Push the repository to GitHub and import it into Vercel.
+2. Keep the Vercel project Root Directory at the repository root so Vercel can read `vercel.json`.
+3. Add these environment variables to the Vercel project for Production (and Preview if needed): `MONGO_URI`, `JWT_SECRET`, `Cloud_Name`, `Cloud_Api`, `Cloud_Secret`, `Email`, and `Email_Password`.
+4. Deploy. The frontend and API will share one Vercel deployment URL.
+
+Vercel Functions accept request bodies up to 4.5 MB by default. Audio uploads larger than that need a direct-to-Cloudinary upload flow or a supported higher request-body limit.
+
 ## Seeded catalog
 
 `npm run seed` runs `backend/scripts/seedCatalog.js`. It creates six Spotify-style playlists — **Top 50 – India**, **Punjabi Wave**, **Bollywood Romance**, **Desi Party Anthems**, **Indie & Acoustic India**, and **Trending Now 2026** — with 60 Hindi, Punjabi and trending tracks (20 per category). Playlist cover art is generated as SVG and uploaded to Cloudinary; track titles, artists, artwork and 30-second official playback previews come from the iTunes Search API (no copyrighted full-length audio is re-hosted). The script is idempotent, so it can be run again without creating duplicates.
 
 The Home page groups tracks into **Trending now**, **Hindi hits**, and **Punjabi beats**, with category chips to filter albums and songs.
+
